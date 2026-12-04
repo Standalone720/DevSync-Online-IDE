@@ -1,0 +1,1190 @@
+/* =========================================
+   DEV SYNC IDE
+========================================= */
+
+.ide {
+  width: 100vw;
+  height: 100vh;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #080b12;
+
+  color: #d1d5db;
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+.ide-topbar {
+  height: 52px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 14px;
+
+  border-bottom: 1px solid #1b2533;
+
+  background: #0a0e16;
+}
+
+.ide-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.ide-logo {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #f8fafc;
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+.ide-brand-icon {
+  width: 27px;
+  height: 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 6px;
+
+  background: #38bdf8;
+
+  color: #071018;
+
+  font-size: 10px;
+
+  font-weight: 800;
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 22px;
+
+  background: #1b2533;
+}
+
+.workspace-name {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+}
+
+.workspace-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #4ade80;
+}
+
+.workspace-arrow {
+  color: #475569;
+}
+
+
+/* Top actions */
+
+.ide-top-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  margin-right: 10px;
+
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+.connection-status span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #4ade80;
+}
+
+.run-button {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 7px 13px;
+
+  border: none;
+  border-radius: 5px;
+
+  background: #38bdf8;
+
+  color: #071018;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.run-button:hover {
+  background: #67d0fa;
+}
+
+.run-button.running {
+  background: #1e7495;
+
+  color: white;
+}
+
+.spinner {
+  width: 9px;
+  height: 9px;
+
+  border: 2px solid rgba(255,255,255,0.35);
+
+  border-top-color: white;
+
+  border-radius: 50%;
+
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.top-action-btn {
+  min-width: 32px;
+
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  border: 1px solid #202938;
+
+  border-radius: 5px;
+
+  background: #0d131d;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+
+  cursor: pointer;
+}
+
+.top-action-btn:hover {
+  border-color: #334155;
+
+  color: #d1d5db;
+}
+
+.ai-top-button {
+  padding: 7px 10px;
+
+  border: 1px solid rgba(56, 189, 248, 0.3);
+
+  border-radius: 5px;
+
+  background: rgba(56, 189, 248, 0.06);
+
+  color: #38bdf8;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.ide-user-avatar {
+  width: 29px;
+  height: 29px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: 3px;
+
+  border-radius: 50%;
+
+  background: #38bdf8;
+
+  color: #071018;
+
+  font-size: 10px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+.ide-body {
+  min-height: 0;
+
+  flex: 1;
+
+  display: flex;
+}
+
+
+/* =========================================
+   FILE EXPLORER
+========================================= */
+
+.file-explorer {
+  width: 210px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  border-right: 1px solid #1b2533;
+
+  background: #0a0e16;
+}
+
+.explorer-header {
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 12px;
+
+  border-bottom: 1px solid #1b2533;
+
+  color: #64748b;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+}
+
+.explorer-header button {
+  border: none;
+
+  background: transparent;
+
+  color: #64748b;
+
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+.explorer-header button:hover {
+  color: #38bdf8;
+}
+
+.project-tree {
+  padding: 12px 7px;
+
+  overflow-y: auto;
+
+  flex: 1;
+}
+
+.tree-project,
+.tree-folder-name,
+.tree-file {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  min-height: 27px;
+
+  padding: 4px 8px;
+
+  border: none;
+
+  border-radius: 4px;
+
+  background: transparent;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+
+  text-align: left;
+}
+
+.tree-project {
+  margin-bottom: 4px;
+
+  color: #d1d5db;
+
+  font-weight: 600;
+}
+
+.tree-arrow {
+  width: 10px;
+
+  color: #475569;
+
+  font-size: 9px;
+}
+
+.folder-icon {
+  font-size: 12px;
+}
+
+.tree-folder {
+  margin-left: 13px;
+}
+
+.tree-folder-name {
+  color: #94a3b8;
+}
+
+.tree-file {
+  padding-left: 30px;
+
+  cursor: pointer;
+}
+
+.tree-file:hover {
+  background: #111827;
+
+  color: #d1d5db;
+}
+
+.tree-file.active {
+  background: rgba(56, 189, 248, 0.08);
+
+  color: #e2e8f0;
+}
+
+.file-icon,
+.tab-file-icon {
+  width: 17px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: monospace;
+
+  font-size: 8px;
+
+  font-weight: 700;
+}
+
+.js-icon {
+  color: #facc15;
+}
+
+.css-icon {
+  color: #60a5fa;
+}
+
+.md-icon {
+  color: #94a3b8;
+}
+
+.json-icon {
+  color: #4ade80;
+}
+
+.explorer-bottom {
+  padding: 8px;
+
+  border-top: 1px solid #1b2533;
+}
+
+.explorer-bottom button {
+  width: 100%;
+
+  padding: 8px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #475569;
+
+  text-align: left;
+
+  font-size: 10px;
+
+  cursor: pointer;
+}
+
+.explorer-bottom button:hover {
+  color: #94a3b8;
+}
+
+
+/* =========================================
+   EDITOR AREA
+========================================= */
+
+.editor-area {
+  min-width: 0;
+  min-height: 0;
+
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #080b12;
+}
+
+
+/* Tabs */
+
+.editor-tabs {
+  height: 38px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: stretch;
+
+  overflow-x: auto;
+
+  border-bottom: 1px solid #1b2533;
+
+  background: #0a0e16;
+}
+
+.editor-tab {
+  min-width: 120px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 0 10px;
+
+  border-right: 1px solid #1b2533;
+
+  color: #64748b;
+
+  font-family: monospace;
+
+  font-size: 10px;
+
+  cursor: pointer;
+}
+
+.editor-tab.active {
+  background: #080b12;
+
+  color: #d1d5db;
+
+  box-shadow:
+    inset 0 2px #38bdf8;
+}
+
+.tab-close {
+  margin-left: auto;
+
+  border: none;
+
+  background: transparent;
+
+  color: #475569;
+
+  cursor: pointer;
+
+  font-size: 13px;
+}
+
+.tab-close:hover {
+  color: #f87171;
+}
+
+
+/* =========================================
+   CODE EDITOR
+========================================= */
+
+.code-editor {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background: #080b12;
+}
+
+.line-numbers {
+  width: 45px;
+  flex-shrink: 0;
+  padding-top: 17px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-right: 1px solid #111827;
+  color: #334155;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  line-height: 21px;
+  text-align: right;
+}
+
+.line-numbers div {
+  padding-right: 12px;
+}
+
+.code-input {
+  flex: 1;
+
+  min-width: 0;
+
+  min-height: 0;
+
+  padding: 17px 18px;
+
+  border: none;
+
+  outline: none;
+
+  resize: none;
+
+  background: transparent;
+
+  color: #cbd5e1;
+
+  caret-color: #38bdf8;
+
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+
+  font-size: 12px;
+
+  line-height: 21px;
+
+  tab-size: 2;
+}
+
+
+/* =========================================
+   TERMINAL
+========================================= */
+
+.terminal {
+  height: 190px;
+
+  flex-shrink: 0;
+
+  border-top: 1px solid #1b2533;
+
+  background: #070a0f;
+}
+
+.terminal-header {
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 10px;
+
+  border-bottom: 1px solid #111827;
+}
+
+.terminal-tabs {
+  display: flex;
+  align-items: stretch;
+
+  height: 100%;
+}
+
+.terminal-tab {
+  padding: 0 10px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #475569;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.terminal-tab.active {
+  color: #d1d5db;
+
+  box-shadow:
+    inset 0 -2px #38bdf8;
+}
+
+.terminal-actions {
+  display: flex;
+
+  gap: 8px;
+}
+
+.terminal-actions button {
+  border: none;
+
+  background: transparent;
+
+  color: #475569;
+
+  cursor: pointer;
+}
+
+.terminal-actions button:hover {
+  color: #d1d5db;
+}
+
+.terminal-content {
+  height: calc(100% - 34px);
+
+  box-sizing: border-box;
+
+  padding: 12px 15px;
+
+  overflow-y: auto;
+
+  font-family: monospace;
+
+  font-size: 11px;
+
+  line-height: 21px;
+}
+
+.terminal-green {
+  color: #4ade80;
+}
+
+.terminal-muted {
+  color: #475569;
+}
+
+.terminal-success {
+  color: #4ade80;
+}
+
+.terminal-command {
+  display: flex;
+
+  gap: 7px;
+}
+
+.terminal-command input {
+  flex: 1;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: #d1d5db;
+
+  font-family: monospace;
+
+  font-size: 11px;
+}
+
+.open-terminal {
+  height: 25px;
+
+  flex-shrink: 0;
+
+  border: none;
+
+  border-top: 1px solid #1b2533;
+
+  background: #0a0e16;
+
+  color: #64748b;
+
+  font-size: 9px;
+
+  cursor: pointer;
+}
+
+.open-terminal:hover {
+  color: #d1d5db;
+}
+
+
+/* =========================================
+   AI PANEL
+========================================= */
+
+.ai-panel {
+  width: 270px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  border-left: 1px solid #1b2533;
+
+  background: #0a0e16;
+}
+
+.ai-header {
+  height: 40px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 13px;
+
+  border-bottom: 1px solid #1b2533;
+}
+
+.ai-header > div {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.ai-symbol {
+  color: #38bdf8;
+
+  font-size: 15px;
+}
+
+.ai-header strong {
+  font-size: 11px;
+
+  color: #d1d5db;
+}
+
+.ai-header button {
+  border: none;
+
+  background: transparent;
+
+  color: #475569;
+
+  cursor: pointer;
+}
+
+.ai-content {
+  flex: 1;
+
+  overflow-y: auto;
+
+  padding: 25px 15px;
+}
+
+.ai-welcome {
+  text-align: center;
+}
+
+.ai-big-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 14px;
+
+  border: 1px solid rgba(56, 189, 248, 0.2);
+
+  border-radius: 10px;
+
+  background: rgba(56, 189, 248, 0.06);
+
+  color: #38bdf8;
+
+  font-size: 20px;
+}
+
+.ai-welcome h3 {
+  margin: 0 0 7px;
+
+  color: #d1d5db;
+
+  font-size: 13px;
+}
+
+.ai-welcome p {
+  margin: 0;
+
+  color: #475569;
+
+  font-size: 10px;
+
+  line-height: 1.6;
+}
+
+.ai-suggestions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  margin-top: 25px;
+}
+
+.ai-suggestions button {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  width: 100%;
+
+  padding: 9px;
+
+  border: 1px solid #1b2533;
+
+  border-radius: 6px;
+
+  background: #0d131d;
+
+  color: #64748b;
+
+  text-align: left;
+
+  font-size: 10px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.ai-suggestions button span {
+  width: 20px;
+
+  color: #38bdf8;
+
+  text-align: center;
+}
+
+.ai-suggestions button:hover {
+  border-color: #334155;
+
+  color: #d1d5db;
+}
+
+.ai-input-area {
+  position: relative;
+
+  padding: 10px;
+
+  border-top: 1px solid #1b2533;
+}
+
+.ai-input-area textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 10px 38px 10px 10px;
+
+  border: 1px solid #202938;
+
+  border-radius: 6px;
+
+  outline: none;
+
+  resize: none;
+
+  background: #080b12;
+
+  color: #d1d5db;
+
+  font-family: inherit;
+
+  font-size: 10px;
+}
+
+.ai-input-area textarea::placeholder {
+  color: #475569;
+}
+
+.ai-input-area textarea:focus {
+  border-color: #38bdf8;
+}
+
+.ai-send {
+  position: absolute;
+
+  right: 17px;
+  bottom: 17px;
+
+  width: 25px;
+  height: 25px;
+
+  border: none;
+
+  border-radius: 5px;
+
+  background: #38bdf8;
+
+  color: #071018;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+
+  .ai-panel {
+    width: 230px;
+  }
+
+  .file-explorer {
+    width: 180px;
+  }
+
+}
+
+@media (max-width: 850px) {
+
+  .ai-panel {
+    display: none;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .file-explorer {
+    width: 160px;
+  }
+
+  .connection-status {
+    display: none;
+  }
+
+  .workspace-name {
+    display: none;
+  }
+
+  .ide-logo span {
+    display: none;
+  }
+
+  .top-action-btn {
+    display: none;
+  }
+
+  .ide-top-actions {
+    gap: 5px;
+  }
+
+  .file-explorer {
+    width: 150px;
+  }
+
+  .terminal {
+    height: 150px;
+  }
+
+ /* =========================================================
+   STEP 9 - NEW FILE INPUT
+   ========================================================= */
+
+.new-file-input {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 6px 8px;
+
+  background: #111827;
+  border-bottom: 1px solid #1e293b;
+}
+
+.new-file-input input {
+  flex: 1;
+
+  min-width: 0;
+
+  background: #0f172a;
+  border: 1px solid #334155;
+
+  color: #e2e8f0;
+
+  padding: 5px 7px;
+
+  border-radius: 4px;
+
+  outline: none;
+
+  font-size: 12px;
+}
+
+.new-file-input input:focus {
+  border-color: #38bdf8;
+}
+
+.new-file-input button {
+  width: 24px;
+  height: 24px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #94a3b8;
+
+  cursor: pointer;
+
+  border-radius: 4px;
+}
+
+.new-file-input button:hover {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+/* =========================================================
+   STEP 9.2 - FILE CONTEXT MENU
+   ========================================================= */
+
+.file-context-menu {
+  position: fixed;
+
+  min-width: 160px;
+
+  background: #18181b;
+
+  border: 1px solid #334155;
+
+  border-radius: 6px;
+
+  padding: 5px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.45);
+
+  z-index: 9999;
+}
+
+
+.file-context-menu button {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #d4d4d8;
+
+  padding: 8px 10px;
+
+  border-radius: 4px;
+
+  text-align: left;
+
+  font-size: 13px;
+
+  cursor: pointer;
+}
+
+
+.file-context-menu button:hover {
+  background: #27272a;
+}
+
+
+.file-context-menu button span {
+  width: 18px;
+
+  color: #94a3b8;
+}
+
+
+.file-context-menu .context-delete {
+  color: #f87171;
+}
+
+
+.file-context-menu .context-delete span {
+  color: #f87171;
+}
+
+
+}

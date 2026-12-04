@@ -1,0 +1,376 @@
+.auth-page {
+  min-height: 100vh;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  background: #080b12;
+  color: #ffffff;
+}
+
+/* ==============================
+   LEFT BRAND SECTION
+============================== */
+
+.auth-brand-section {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 45px 8%;
+
+  border-right: 1px solid #1b2533;
+
+  background:
+    radial-gradient(
+      circle at 30% 40%,
+      rgba(56, 189, 248, 0.09),
+      transparent 40%
+    ),
+    #080b12;
+}
+
+.auth-logo {
+  display: inline-flex;
+  align-items: center;
+
+  width: fit-content;
+
+  gap: 10px;
+
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.auth-brand-content {
+  margin: auto 0;
+  max-width: 520px;
+}
+
+.auth-brand-content h1 {
+  margin: 0 0 25px;
+
+  font-size: clamp(45px, 5vw, 70px);
+
+  line-height: 1;
+
+  letter-spacing: -3px;
+}
+
+.auth-brand-content h1 span {
+  color: #38bdf8;
+}
+
+.auth-brand-content p {
+  max-width: 500px;
+
+  color: #64748b;
+
+  font-size: 16px;
+
+  line-height: 1.8;
+}
+
+.auth-brand-footer {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+/* ==============================
+   FORM SECTION
+============================== */
+
+.auth-form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px 30px;
+
+  background: #0a0e16;
+}
+
+.auth-card {
+  width: min(420px, 100%);
+}
+
+.auth-heading {
+  margin-bottom: 30px;
+}
+
+.auth-heading h2 {
+  margin: 0 0 8px;
+
+  font-size: 30px;
+
+  letter-spacing: -1px;
+}
+
+.auth-heading p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+/* ==============================
+   FORM
+============================== */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #cbd5e1;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+
+  padding: 13px 14px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #263244;
+  border-radius: 7px;
+
+  outline: none;
+
+  background: #0d131d;
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  transition: 0.2s;
+}
+
+.form-group input::placeholder {
+  color: #475569;
+}
+
+.form-group input:focus {
+  border-color: #38bdf8;
+
+  box-shadow:
+    0 0 0 3px rgba(56, 189, 248, 0.08);
+}
+
+/* Password */
+
+.password-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.password-label label {
+  margin-bottom: 8px;
+}
+
+.forgot-password {
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #38bdf8;
+
+  font-size: 11px;
+
+  cursor: pointer;
+}
+
+/* ==============================
+   SUBMIT
+============================== */
+
+.auth-submit-btn {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 13px;
+
+  margin-top: 8px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #38bdf8;
+
+  color: #071018;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.auth-submit-btn:hover {
+  background: #67d0fa;
+
+  transform: translateY(-1px);
+}
+
+/* ==============================
+   DIVIDER
+============================== */
+
+.auth-divider {
+  position: relative;
+
+  margin: 28px 0;
+
+  text-align: center;
+}
+
+.auth-divider::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  top: 50%;
+
+  height: 1px;
+
+  background: #202938;
+}
+
+.auth-divider span {
+  position: relative;
+
+  padding: 0 12px;
+
+  background: #0a0e16;
+
+  color: #475569;
+
+  font-size: 10px;
+}
+
+/* ==============================
+   GOOGLE
+============================== */
+
+.google-btn {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 12px;
+
+  border: 1px solid #263244;
+  border-radius: 7px;
+
+  background: #0d131d;
+
+  color: #d1d5db;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.google-btn:hover {
+  background: #111827;
+
+  border-color: #334155;
+}
+
+.google-icon {
+  font-weight: 800;
+
+  color: #38bdf8;
+}
+
+/* ==============================
+   SWITCH
+============================== */
+
+.auth-switch {
+  margin-top: 25px;
+
+  text-align: center;
+
+  color: #64748b;
+
+  font-size: 12px;
+}
+
+.auth-switch a {
+  margin-left: 5px;
+
+  color: #38bdf8;
+
+  font-weight: 600;
+
+  text-decoration: none;
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+.mobile-auth-logo {
+  display: none;
+
+  margin-bottom: 40px;
+}
+
+@media (max-width: 800px) {
+
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-brand-section {
+    display: none;
+  }
+
+  .auth-form-section {
+    min-height: 100vh;
+
+    padding: 30px 22px;
+  }
+
+  .mobile-auth-logo {
+    display: block;
+  }
+
+}
