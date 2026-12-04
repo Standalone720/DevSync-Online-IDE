@@ -177,13 +177,6 @@ function BottomPanel({
 
           <button
             type="button"
-            className={`ide-bottom-tab ${activeTab === "input" ? "active" : ""}`}
-            onClick={() => onSelectTab("input")}
-          >
-            INPUT
-          </button>
-          <button
-            type="button"
             className={`bottom-tab ${activeTab === "output" ? "active" : ""}`}
             onClick={() => onSelectTab("output")}
           >
@@ -262,35 +255,6 @@ function BottomPanel({
             <div ref={termEndRef} />
           </div>
         )}
-
-        {activeTab === "input" && (
-  <div className="ide-bottom-input">
-    <div className="ide-bottom-input-header">
-      <div>
-        <div className="ide-bottom-input-title">Program Input</div>
-        <div className="ide-bottom-input-subtitle">
-          Input passed to stdin when your program runs.
-        </div>
-      </div>
-
-      <button
-        type="button"
-        className="ide-bottom-input-clear"
-        onClick={() => onProgramInputChange("")}
-      >
-        Clear
-      </button>
-    </div>
-
-    <textarea
-      value={programInput}
-      onChange={(e) => onProgramInputChange(e.target.value)}
-      placeholder={"Example:\n10\n20"}
-      spellCheck={false}
-      className="ide-bottom-input-editor"
-    />
-  </div>
-)}
 
         {activeTab === "output" && (
           <div className="output-view">
